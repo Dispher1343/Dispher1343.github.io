@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>燃烧数相关结论汇总 · Dispher</title><meta name="description" content="伪燃烧数函数的 −log₂ f(x) 表：从 3 到 6，步长 1/32，列出 97 项数值、估算和下界。">
+<title>燃烧数相关结论汇总 · Dispher</title><meta name="description" content="伪燃烧数函数表（3 至 6）和真燃烧数右间隙表（2.5 至 4），步长均为 1/32。">
 <meta name="theme-color" content="#000000"><link rel="icon" href="assets/orbit.png"><link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/katex/katex.min.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/search.js"></script><script defer src="assets/site.js"></script></head>
 <body class="inside"><header id="top"><div class="topbar"><a class="logo" href="index.html"><img src="assets/orbit.png" width="32" height="32" alt="">Dispher</a>
@@ -95,7 +95,8 @@
 >
   <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
 </svg>
-数学</a><span><a href="tags.html#%E7%87%83%E7%83%A7%E6%95%B0">#燃烧数</a> <a href="tags.html#FGH">#FGH</a></span></div><h2 id="log2-f"><span class="math" data-display="1">-\log_2 f(x)</span> 完整表：从 3 到 6</h2>
+数学</a><span><a href="tags.html#%E7%87%83%E7%83%A7%E6%95%B0">#燃烧数</a> <a href="tags.html#FGH">#FGH</a></span></div><p><a href="#log2-f">伪燃烧数函数：3 至 6</a>　<a href="#log2-m">真燃烧数右间隙：2.5 至 4</a>　<a href="#fgh">FGH 约定</a></p>
+<h2 id="log2-f">伪燃烧数函数：<span class="math" data-display="1">-\log_2 f(x)</span></h2>
 <p>步长 <span class="math" data-display="1">1/32=0.03125</span>，含两个端点，共 <strong>97 项</strong>。</p>
 <p><span class="math" data-display="2">f(x)=\begin{cases}-x,&amp;x&lt;0,\\[3pt]\dfrac{f\bigl(x-f(x-1)\bigr)}{2},&amp;x\ge 0.\end{cases}</span></p>
 <p><strong>读表：</strong> <span class="math" data-display="1">=</span> 为精确值，<span class="math" data-display="1">\approx</span> 为舍入值或估算，<span class="math" data-display="1">\ge</span> 为下界，<span class="math" data-display="1">\gtrsim</span> 为估计的下限。后者不是严格不等式，也不表示两边接近。</p>
@@ -528,6 +529,223 @@
 </tbody>
 </table>
 </div>
+<h2 id="log2-m">真燃烧数的右间隙：<span class="math" data-display="1">-\log_2 m(x)</span></h2>
+<p>设 <span class="math" data-display="1">\mathcal F</span> 是全体燃烧数，记</p>
+<p><span class="math" data-display="2">m(x)=\min\{z\in\mathcal F:z&gt;x\}-x.</span></p>
+<p>下表列出 <span class="math" data-display="1">N(x)=-\log_2 m(x)</span>。范围 <span class="math" data-display="1">2.5\le x\le 4</span>，步长 <span class="math" data-display="1">1/32</span>，共 <strong>49 项</strong>。</p>
+<p><strong>读表：</strong> <span class="math" data-display="1">=</span> 表示精确值，<span class="math" data-display="1">x=2.84375</span> 一行是数值近似。从 <span class="math" data-display="1">x=2.875</span> 起，<span class="math" data-display="1">\approx</span> 表示取原区间的下界作简写。相邻的是塔顶或 FGH 的输入，不保证 <span class="math" data-display="1">N(x)</span> 与下界的相对误差小。科学记数法写出的 FGH 输入按向外舍入后的整数端点读取。</p>
+<div aria-labelledby="log2-m" class="result-table" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math" data-display="1">x</span></th>
+<th style="text-align: left;"><span class="math" data-display="1">-\log_2 m(x)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: left;"><span class="math" data-display="1">=51</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.53125</td>
+<td style="text-align: left;"><span class="math" data-display="1">=67</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.5625</td>
+<td style="text-align: left;"><span class="math" data-display="1">=86</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.59375</td>
+<td style="text-align: left;"><span class="math" data-display="1">=131</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.625</td>
+<td style="text-align: left;"><span class="math" data-display="1">=187</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.65625</td>
+<td style="text-align: left;"><span class="math" data-display="1">=330</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.6875</td>
+<td style="text-align: left;"><span class="math" data-display="1">=743</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.71875</td>
+<td style="text-align: left;"><span class="math" data-display="1">=3003</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.75</td>
+<td style="text-align: left;"><span class="math" data-display="1">=48804</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.78125</td>
+<td style="text-align: left;"><span class="math" data-display="1">=201302092</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.8125</td>
+<td style="text-align: left;"><span class="math" data-display="1">=75325220824640169166029473078016628018142679308007150455849</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.84375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 1.40115284122\times10^{71\,550\,160\,254\,402\,573\,045\,817\,280\,131}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{10^{10^{10^{35\,775\,080\,127\,201\,286\,522\,908\,640\,064.688353164270}}}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.90625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10\uparrow\uparrow(10^{10^{10^{35\,775\,080\,127\,201\,286\,522\,908\,640\,064}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.9375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_4(7)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.96875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_5(8)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{10}(13)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.03125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega}(F_3^{\circ7}(4))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.0625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega}^{\circ 2}(11)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.09375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega}^{\circ 3}(13)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega+1}(11)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.15625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega+1}^{\circ 2}(10)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.1875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega+2}(13)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.21875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega+3}(15)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.25</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega\,2}(15)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.28125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega\,2}^{\circ 2}(17)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.3125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega\,2+1}(18)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.34375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega\,2+2}(21)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega\,3}(23)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.40625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega\,3+1}(27)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.4375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega\,4}(33)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.46875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega\,5}(45)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{2}}(51)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.53125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{2}+1}(63)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.5625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{2}+\omega}(82)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.59375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{2}+\omega\,2}(126)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{2}\,2}(184)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.65625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{2}\,2+\omega}(325)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.6875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{2}\,3}(739)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.71875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{2}\,4}(2\,998)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{3}}(48\,803)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.78125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{3}+\omega^{2}}(201\,302\,087)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.8125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{3}\,2}(7.53252208246\times10^{58})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.84375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{3}\,3}(1.40115284121\times10^{71\,550\,160\,254\,402\,573\,045\,817\,280\,131})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{4}}(10^{10^{10^{10^{10^{35\,775\,080\,127\,201\,286\,522\,908\,640\,064}}}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.90625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{4}\,2}(10\uparrow\uparrow(10^{10^{10^{35\,775\,080\,127\,201\,286\,522\,908\,640\,064}}}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.9375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{5}}(F_{4}(7))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.96875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^{6}}(F_{5}(8))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx F_{\omega^\omega}(F_{10}(13))</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>其中 <span class="math" data-display="1">N(2.84375)</span> 的精确式为</p>
+<p><span class="math" data-display="2">Y(1)+Y(91)+V(118842243771396506390315925499),</span></p>
+<p>这里 <span class="math" data-display="1">Y(k)=12\cdot4^{k+3}-24\cdot2^{k+3}+4(k+3)+13</span>，<span class="math" data-display="1">V(k)=48\cdot4^{k+4}-12\cdot2^{k+4}+4(k+4)+16</span>。</p>
+<p>本表采用 <a href="https://arxiv.org/html/2003.14342v9#S7">ENX §7</a> 的序数递推和 <a href="https://github.com/alonamit1729/fusible-numbers">2026 年 12 月工作稿与 Lean 核验记录</a> 中全体燃烧数与 meek 燃烧数相等的结论，未自行重放 Lean。meek 与 tame 不同。</p>
 <hr />
 <p><a id="fgh"></a></p>
 <p><strong>FGH 约定：</strong> <span class="math" data-display="1">F_0(n)=n+1</span>，<span class="math" data-display="1">F_{\alpha+1}(n)=F_\alpha^{\circ n}(n)</span>，<span class="math" data-display="1">F_\lambda(n)=F_{\lambda[n]}(n)</span>。上标 <span class="math" data-display="1">\circ k</span> 表示迭代 <span class="math" data-display="1">k</span> 次。例如 <span class="math" data-display="1">F_2(n)=n\cdot2^n</span>，<span class="math" data-display="1">F_\omega(n)=F_n(n)</span>。</p>
