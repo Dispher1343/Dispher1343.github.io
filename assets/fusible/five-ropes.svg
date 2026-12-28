@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 514" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="25" fill="#e5eef5">
+  <title>五根绳子的点火次序和烧完时刻</title>
+  <rect width="768" height="514" fill="#09121e"/>
+  <g stroke-width="8" stroke-linecap="round"><path stroke="#7bcff6" d="M65 44h40"/><path stroke="#f7c679" d="M261 44h40"/></g>
+  <text x="120" y="53">单头烧</text><text x="316" y="53">两头烧</text>
+  <circle cx="482" cy="44" r="8" fill="#fff2d6"/><text x="500" y="53">烧完时刻（小时）</text>
+  <g stroke="#294055" stroke-width="2"><path d="M85 91V461M280 91V461M377.5 91V461M523.75 91V461M596.875 91V461M682.1875 91V461"/></g>
+  <g text-anchor="middle"><text x="38" y="126">甲</text><text x="38" y="206">乙</text><text x="38" y="286">丙</text><text x="38" y="366">丁</text><text x="38" y="446">戊</text></g>
+  <path d="M85 197H280M280 277H377.5M280 357H523.75M377.5 437H596.875" stroke="#7bcff6" stroke-width="13"/>
+  <path d="M85 117H280M280 197H377.5M377.5 277H523.75M523.75 357H596.875M596.875 437H682.1875" stroke="#f7c679" stroke-width="13"/>
+  <path d="M280 117V357M377.5 197V437M523.75 277V357M596.875 357V437" fill="none" stroke="#cee1ef" stroke-width="2.5" stroke-dasharray="5 6"/>
+  <g fill="#09121e" stroke="#d2e4f1" stroke-width="3">
+    <circle cx="280" cy="197" r="7"/><circle cx="280" cy="277" r="7"/><circle cx="280" cy="357" r="7"/>
+    <circle cx="377.5" cy="277" r="7"/><circle cx="377.5" cy="437" r="7"/><circle cx="523.75" cy="357" r="7"/><circle cx="596.875" cy="437" r="7"/>
+  </g>
+  <g fill="#fff2d6">
+    <circle cx="280" cy="117" r="9"/><circle cx="377.5" cy="197" r="9"/><circle cx="523.75" cy="277" r="9"/><circle cx="596.875" cy="357" r="9"/><circle cx="682.1875" cy="437" r="9"/>
+    <text x="300" y="125">1/2</text><text x="398" y="205">3/4</text><text x="544" y="285">9/8</text><text x="617" y="365">21/16</text><text x="682" y="413" text-anchor="middle">49/32</text>
+  </g>
+  <g fill="#b9ccdb" font-size="23"><text x="85" y="494">0</text><text x="280" y="494" text-anchor="middle">1/2</text><text x="377.5" y="494" text-anchor="middle">3/4</text><text x="724" y="494" text-anchor="end">虚线：同时点火</text></g>
+</svg>

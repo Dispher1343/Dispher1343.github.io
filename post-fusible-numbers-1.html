@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃烧数（一） · Dispher</title><meta name="description" content="烧两根绳子可以量出 15 分钟，但 1/4 并不是燃烧数。">
+<meta name="theme-color" content="#000000"><link rel="icon" href="assets/orbit.png"><link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/search.js"></script><script defer src="assets/site.js"></script></head>
+<body class="inside"><header id="top"><div class="topbar"><a class="logo" href="index.html"><img src="assets/orbit.png" width="32" height="32" alt="">Dispher</a>
+<nav id="nav"><a href="index.html" >首页</a><a href="archives.html" >归档</a><a href="categories.html" >分类</a><a href="tags.html" >标签</a><a href="about.html" >关于</a></nav><div class="tools"><button id="search" title="搜索文章" aria-label="搜索文章"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+</button>
+<button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg>
+<!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div></div>
+<div class="headline"><h1>燃烧数（一）</h1></div></header>
+<main id="main"><article class="prose"><div class="meta"><time><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-calendar-days"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" />
+</svg>
+2026-12-28</time><a href="categories.html#%E6%95%B0%E5%AD%A6"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-folder"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg>
+数学</a><span><a href="tags.html#%E7%87%83%E7%83%A7%E6%95%B0">#燃烧数</a> <a href="tags.html#%E9%80%92%E5%BD%92">#递归</a></span></div><p>有两根绳子，粗细不均匀，每根从一头点着都要烧一个小时。怎么用它们计时 45 分钟？</p>
+<p>同时点着甲的两头和乙的一头。等甲烧完，过去了半小时，这时再把乙的另一头点着，乙还能烧 15 分钟。</p>
+<p><img alt="甲从第 0 分钟起两头烧，乙先单头烧 30 分钟，再两头烧 15 分钟。" src="assets/fusible/two-ropes.svg" /></p>
+<p>图里横着量的是时间。第 30 分钟去看乙，没准它已经烧掉了九成，剩下的一成却还够一个火头烧半小时。所谓「还剩一半」，说的是单头烧完还要花的时间。</p>
+<p>照这个办法，其实也能计时 15 分钟，从甲烧完开始算就行。可要是规定从第一次点火算起，哪怕给再多的绳子，也没法让一根绳子在第 15 分钟烧完。最快也得半小时。</p>
+<p>下面都从第一次点火算起。此后只能在某根绳子烧完的瞬间点火，每次可以点任意多个绳头。不能剪绳，也不能掐火。一次计时可以用任意有限根绳子。</p>
+<h2>燃烧数</h2>
+<p>绳子粗细不匀，两个火头相遇的地方未必在正中间。倒过来想，假如只从左边点火，火头得先烧完相遇点左边的那一段，再烧完右边的那一段，合起来正好一小时。这里假定同一段绳子从哪个方向烧都一样费时，两个火头也互不影响。</p>
+<p>所以，即使两头不同时点，两个火头各自烧的时间加起来也总是一小时。</p>
+<p>以下都以小时为单位，从第一次点火算起。比如甲烧完的时刻记作 <span class="math" data-display="1">1/2</span>，乙烧完的时刻记作 <span class="math" data-display="1">3/4</span>。设一根绳子的两头分别在 <span class="math" data-display="1">a,b</span> 时点着，整根绳子在 <span class="math" data-display="1">t</span> 时烧完，就有</p>
+<p><span class="math" data-display="2">(t-a)+(t-b)=1.</span></p>
+<p>于是有了一个二元运算，记作</p>
+<p><span class="math" data-display="2">a\mathbin{\sim}b=\frac{a+b+1}{2}.</span></p>
+<p>这个运算有个限制，<span class="math" data-display="1">|a-b|\le 1</span>。比如把 <span class="math" data-display="1">0</span> 和 <span class="math" data-display="1">3/2</span> 代进右边的式子，得到 <span class="math" data-display="1">5/4</span>。这就怪了：另一头要等到 <span class="math" data-display="1">3/2</span> 才点，绳子怎么能在 <span class="math" data-display="1">5/4</span> 就烧完？其实从 <span class="math" data-display="1">0</span> 开始单头烧，到 <span class="math" data-display="1">1</span> 就已经烧光了。</p>
+<p>取等号倒无妨，<span class="math" data-display="1">0\mathbin{\sim}1=1</span>。恰好在准备点第二头的那一刻，第一头已经烧到了底。把这种情形算进去也不会多出新的时刻。</p>
+<p>现在可以定义<strong>燃烧数</strong>了：</p>
+<ol>
+<li><span class="math" data-display="1">0</span> 是燃烧数。</li>
+<li>若 <span class="math" data-display="1">a,b</span> 都是燃烧数，且 <span class="math" data-display="1">|a-b|\le 1</span>，则 <span class="math" data-display="1">a\mathbin{\sim}b</span> 也是燃烧数。</li>
+</ol>
+<p>从 <span class="math" data-display="1">0</span> 出发，有限次使用第二条得到的数，连同 <span class="math" data-display="1">0</span> 本身，就是全部燃烧数。现在回头看甲、乙烧完的时刻：<span class="math" data-display="1">1/2</span> 和 <span class="math" data-display="1">3/4</span> 都是燃烧数，它们的差 <span class="math" data-display="1">1/4</span> 却不是，因为两个非负数做一次 <span class="math" data-display="1">\sim</span> 运算，结果至少是 <span class="math" data-display="1">1/2</span>。</p>
+<p>乙烧完的时刻写成算式就是</p>
+<p><span class="math" data-display="2">0\mathbin{\sim}(0\mathbin{\sim}0)=\frac34.</span></p>
+<p>其中每个 <span class="math" data-display="1">\sim</span> 对应一根绳子。要量出 <span class="math" data-display="1">a\mathbin{\sim}b</span>，可以分两拨绳子同时开始计时，分别在 <span class="math" data-display="1">a,b</span> 时点着新绳的两头。反过来，给定一个计时方案，沿着点火的顺序往回追，就能把每根绳子烧完的时刻写成这样的算式。</p>
+<p>还有一种情况：一根绳子只点了一头。定义里没单列这一条，因为等一小时可以分两次各等半小时：</p>
+<p><span class="math" data-display="2">a+1=(a\mathbin{\sim}a)\mathbin{\sim}(a\mathbin{\sim}a).</span></p>
+<h2>再添一根绳子</h2>
+<p>照开头的办法烧甲、乙，手头就有了三个能用来点火的时刻：<span class="math" data-display="1">0</span>、<span class="math" data-display="1">1/2</span>、<span class="math" data-display="1">3/4</span>。现在添一根丙，规定它的一头等乙烧完再点。另一头什么时候点？</p>
+<p>假如一开始就点，等乙烧完，丙还够单头烧 <span class="math" data-display="1">1/4</span> 小时。改成两头烧，只需再等 <span class="math" data-display="1">1/8</span> 小时。丙烧完的时刻就是 <span class="math" data-display="1">3/4+1/8=7/8</span>。</p>
+<p>假如等甲烧完才点，等到乙也烧完，丙才烧了 <span class="math" data-display="1">1/4</span> 小时，还够单头烧 <span class="math" data-display="1">3/4</span> 小时。改成两头烧，还得等 <span class="math" data-display="1">3/8</span> 小时。丙烧完的时刻就成了 <span class="math" data-display="1">3/4+3/8=9/8</span>。</p>
+<p>把这两种烧法并排写出来：</p>
+<p><span class="math" data-display="2">0\mathbin{\sim}\frac34=\frac78,\qquad \frac12\mathbin{\sim}\frac34=\frac98.</span></p>
+<p><img alt="两次都在 3/4 时点另一头，烧完时刻分别为 7/8 和 9/8，恰好分列在一小时的两侧。" src="assets/fusible/compare.svg" /></p>
+<p>一头晚点了 <span class="math" data-display="1">1/2</span> 小时，最后却只晚了 <span class="math" data-display="1">1/4</span> 小时。这从算式里也看得出来，<span class="math" data-display="1">a</span> 和 <span class="math" data-display="1">b</span> 各占一半。还有个更方便的看法：把式子写成</p>
+<p><span class="math" data-display="2">a\mathbin{\sim}b=\frac{(a+1)+b}{2}.</span></p>
+<p>假设 <span class="math" data-display="1">a\le b</span>。在时间轴上标出两个时刻：一个是点另一头的 <span class="math" data-display="1">b</span>，另一个是假如不点它，绳子本来会烧完的 <span class="math" data-display="1">a+1</span>。<strong>实际烧完的时刻就在这两点的正中间。</strong></p>
+<p>比如上图第二行，若一直不点另一头，丙会从 <span class="math" data-display="1">1/2</span> 烧到 <span class="math" data-display="1">3/2</span>。现在 <span class="math" data-display="1">3/4</span> 时就点了，取 <span class="math" data-display="1">3/4</span> 和 <span class="math" data-display="1">3/2</span> 的中点，还是 <span class="math" data-display="1">9/8</span>。下面倒过来用这个办法。</p>
+<h2>一个半小时之后</h2>
+<p>等甲烧完，再从一头烧完一根新绳子，就量出了一个半小时。比 <span class="math" data-display="1">3/2</span> 大的燃烧数里，最小的是多少？</p>
+<p>先不管最小值是否存在，试着找个比 <span class="math" data-display="1">3/2</span> 稍大的数。</p>
+<p>最后一根绳子得在 <span class="math" data-display="1">1/2</span> 之后才点。要是在 <span class="math" data-display="1">1/2</span> 就点着了一头，另一头一直不点也只能烧到 <span class="math" data-display="1">3/2</span>。手头现成有个比 <span class="math" data-display="1">1/2</span> 稍晚的时刻，就是乙烧完的 <span class="math" data-display="1">3/4</span>。</p>
+<p>从 <span class="math" data-display="1">3/4</span> 起单头烧，能烧到 <span class="math" data-display="1">7/4</span>。要让 <span class="math" data-display="1">3/2</span> 成为中点，另一个端点得是 <span class="math" data-display="1">5/4</span>。把三个数都通分成以 4 为分母的分数，就一目了然了：</p>
+<p><span class="math" data-display="2">\frac54,\quad \underbrace{\frac64}_{3/2},\quad \frac74.</span></p>
+<p>也可以直接算两个火头各烧了多久：前一头烧了 <span class="math" data-display="1">3/4</span> 小时，后一头烧了 <span class="math" data-display="1">1/4</span> 小时，合起来正好一小时。把第二次点火推迟 <span class="math" data-display="1">s</span> 小时，只要赶在绳子烧完以前，结果就是</p>
+<p><span class="math" data-display="2">\frac34\mathbin{\sim}\left(\frac54+s\right)=\frac32+\frac{s}{2}.</span></p>
+<p>所以现在要找的是比 <span class="math" data-display="1">5/4</span> 稍大的燃烧数。它比 <span class="math" data-display="1">5/4</span> 多出来的那一截，只有一半会算到最后的结果里。</p>
+<p>要超过 <span class="math" data-display="1">5/4</span>，第一头得在 <span class="math" data-display="1">5/4-1=1/4</span> 以后点。不妨选 <span class="math" data-display="1">1/2</span>。另一头若在 <span class="math" data-display="1">1</span> 时点，恰好量出 <span class="math" data-display="1">5/4</span>，于是还得找一个比 <span class="math" data-display="1">1</span> 稍大的燃烧数。</p>
+<p>要超过 <span class="math" data-display="1">1</span>，第一头就不能在开头点了，还是选 <span class="math" data-display="1">1/2</span>。两头都在 <span class="math" data-display="1">1/2</span> 时点，恰好量出 <span class="math" data-display="1">1</span>。这回只需让另一头晚于 <span class="math" data-display="1">1/2</span>，开头量出的 <span class="math" data-display="1">3/4</span> 就能用上了。</p>
+<p>刚才从 <span class="math" data-display="1">3/2</span> 倒推到了 <span class="math" data-display="1">5/4</span>、<span class="math" data-display="1">1</span>、<span class="math" data-display="1">1/2</span>。实际烧起来得倒着读。甲、乙照旧，再加三根绳子。表里的时间都以小时计，点火一栏的「甲、乙」表示甲烧完时点一头，乙烧完时点另一头。</p>
+<table>
+<thead>
+<tr>
+<th>绳</th>
+<th style="text-align: right;">目标</th>
+<th>点火</th>
+<th style="text-align: right;">烧完</th>
+<th style="text-align: right;">晚了</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>丙</td>
+<td style="text-align: right;"><span class="math" data-display="1">1</span></td>
+<td>甲、乙</td>
+<td style="text-align: right;"><span class="math" data-display="1">9/8</span></td>
+<td style="text-align: right;"><span class="math" data-display="1">1/8</span></td>
+</tr>
+<tr>
+<td>丁</td>
+<td style="text-align: right;"><span class="math" data-display="1">5/4</span></td>
+<td>甲、丙</td>
+<td style="text-align: right;"><span class="math" data-display="1">21/16</span></td>
+<td style="text-align: right;"><span class="math" data-display="1">1/16</span></td>
+</tr>
+<tr>
+<td>戊</td>
+<td style="text-align: right;"><span class="math" data-display="1">3/2</span></td>
+<td>乙、丁</td>
+<td style="text-align: right;"><span class="math" data-display="1">49/32</span></td>
+<td style="text-align: right;"><span class="math" data-display="1">1/32</span></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="五根绳子共用一条时间轴。甲、乙、丙、丁、戊分别在 1/2、3/4、9/8、21/16、49/32 时烧完。" src="assets/fusible/five-ropes.svg" /></p>
+<p>从图里的实心点沿虚线往下看，每遇到一个空心点，就要点着一个绳头。甲一烧完，除了要点乙的另一头，还得把丙、丁各点一头。这里最容易漏掉的是丁。要是等丙烧完才想起丁，就错过了给丁点第一头的时机。</p>
+<p>丙正是上节第二种烧法，烧到 <span class="math" data-display="1">9/8</span>。丁从 <span class="math" data-display="1">1/2</span> 起烧，本来能烧到 <span class="math" data-display="1">3/2</span>。丙一烧完就点丁的另一头，取 <span class="math" data-display="1">9/8</span> 和 <span class="math" data-display="1">3/2</span> 的中点，得到 <span class="math" data-display="1">21/16</span>。戊又用了一次同样的算法：</p>
+<p><span class="math" data-display="2">\frac12\left(\frac{21}{16}+\frac74\right)=\frac{49}{32}.</span></p>
+<p><img alt="戊的另一头改在 21/16 时点，右端点仍是 7/4，中点便从 3/2 移到 49/32。" src="assets/fusible/midpoint.svg" /></p>
+<p>戊的另一头从 <span class="math" data-display="1">5/4</span> 推迟到 <span class="math" data-display="1">21/16</span>，晚点了 <span class="math" data-display="1">1/16</span> 小时。烧完的时刻却只比 <span class="math" data-display="1">3/2</span> 晚了 <span class="math" data-display="1">1/32</span> 小时。再看表里最后一列，最初用 <span class="math" data-display="1">3/4</span> 代替 <span class="math" data-display="1">1/2</span>，多出的 <span class="math" data-display="1">1/4</span> 小时经过丙、丁、戊，刚好折半了三次：</p>
+<p><span class="math" data-display="2">\frac14\ \longrightarrow\ \frac18\ \longrightarrow\ \frac1{16}\ \longrightarrow\ \frac1{32}.</span></p>
+<h2>伪燃烧数函数</h2>
+<p><span class="math" data-display="1">49/32</span> 是不是最好的答案？刚才第一步选了 <span class="math" data-display="1">3/4</span>，算出另一头要晚于 <span class="math" data-display="1">5/4</span>。假如第一步改选 <span class="math" data-display="1">1</span>，另一头就只需晚于 <span class="math" data-display="1">1</span>。手头的 <span class="math" data-display="1">9/8</span> 就能用，算出来是</p>
+<p><span class="math" data-display="2">1\mathbin{\sim}\frac98=\frac{25}{16}=\frac{50}{32}.</span></p>
+<p>这个选法比先前的晚了 <span class="math" data-display="1">1/32</span> 小时，不过我们也只比较了两种选法。</p>
+<p>先把求最小值的事放一放，单独研究刚才那种选法。给定 <span class="math" data-display="1">x</span>，我们想找一个严格大于 <span class="math" data-display="1">x</span> 的燃烧数。记按这套办法找到的数为 <span class="math" data-display="1">x+f(x)</span>，也就是说，<span class="math" data-display="1">f(x)</span> 只记多出来的那一截时间。</p>
+<p>若 <span class="math" data-display="1">x&lt;0</span>，直接取 <span class="math" data-display="1">0</span>，于是 <span class="math" data-display="1">f(x)=-x</span>。这里必须是严格小于：若 <span class="math" data-display="1">x=0</span>，报出 <span class="math" data-display="1">0</span> 就不合要求了。</p>
+<p>若 <span class="math" data-display="1">x\ge 0</span>，先给一头选定点火时刻 <span class="math" data-display="1">a</span>。和刚才一样，要求 <span class="math" data-display="1">a&gt;x-1</span>。用同一套办法去找，得到</p>
+<p><span class="math" data-display="2">a=x-1+f(x-1).</span></p>
+<p>把 <span class="math" data-display="1">f(x-1)</span> 暂记为 <span class="math" data-display="1">d</span>。如果只点这一头，绳子就在 <span class="math" data-display="1">a+1=x+d</span> 时烧完。对照上图，右端点是 <span class="math" data-display="1">x+d</span>，中点想放在 <span class="math" data-display="1">x</span>，左端点就得放在 <span class="math" data-display="1">x-d</span>。要让中点再往右挪一点，另一头的点火时刻 <span class="math" data-display="1">b</span> 就必须晚于 <span class="math" data-display="1">x-d</span>。用式子写就是</p>
+<p><span class="math" data-display="2">\frac{a+b+1}{2}&gt;x\quad\Longleftrightarrow\quad b&gt;x-d.</span></p>
+<p>比如刚才给戊选了 <span class="math" data-display="1">3/4</span>，比 <span class="math" data-display="1">1/2</span> 晚了 <span class="math" data-display="1">1/4</span> 小时，所以另一头得晚于 <span class="math" data-display="1">3/2-1/4=5/4</span>。这里的 <span class="math" data-display="1">1/4</span> 就是 <span class="math" data-display="1">d</span>，它既是第一次选时刻时多出来的时间，也是第二次要从目标时刻里减掉的时间。</p>
+<p>有时算出来的 <span class="math" data-display="1">x-d</span> 甚至是负的。比如取 <span class="math" data-display="1">x=1/3</span>，第一头只须晚于 <span class="math" data-display="1">-2/3</span> 点，直接从 <span class="math" data-display="1">0</span> 开始就行。单头烧能烧到 <span class="math" data-display="1">1</span>。以 <span class="math" data-display="1">1/3</span> 为中点，<span class="math" data-display="1">1</span> 的对称点是 <span class="math" data-display="1">-1/3</span>。当然不必回到过去点火，另一头也在 <span class="math" data-display="1">0</span> 点着就已经比 <span class="math" data-display="1">-1/3</span> 晚了。结果是 <span class="math" data-display="1">1/2</span>，正好比目标多了 <span class="math" data-display="1">1/6</span> 小时。</p>
+<p>再用同一套办法找一个比 <span class="math" data-display="1">x-d</span> 晚的时刻，得到</p>
+<p><span class="math" data-display="2">b=x-d+f(x-d).</span></p>
+<p>只要这两个时刻能配对，即 <span class="math" data-display="1">|a-b|\le 1</span>，代回去就有</p>
+<p><span class="math" data-display="2">\begin{aligned}a\mathbin{\sim}b&amp;=\frac{(x+d)+(x-d+f(x-d))}{2}\\[4pt]&amp;=x+\frac{f(x-d)}2.\end{aligned}</span></p>
+<p>这次要记下的是超过 <span class="math" data-display="1">x</span> 的那一截，所以只取最后一项。两次递归各有各的用处：第一次算出的 <span class="math" data-display="1">d</span> 决定第二次去哪里找，第二次算出的 <span class="math" data-display="1">f(x-d)</span> 再除以 2，才是我们要的 <span class="math" data-display="1">f(x)</span>。</p>
+<p>这里还没证明每次选出的 <span class="math" data-display="1">a,b</span> 都能配对，也没证明递归一定会停。即便这两件事都成立，选定 <span class="math" data-display="1">a</span> 以后再去选 <span class="math" data-display="1">b</span>，和在所有可能的 <span class="math" data-display="1">(a,b)</span> 里找最优解，仍是两个问题。</p>
+<p>把这套选法写成递归式，就得到了<strong>伪燃烧数函数</strong>：</p>
+<p><span class="math" data-display="2">f(x)=\begin{cases}-x,&amp;x&lt;0,\\[4pt]\dfrac{f\bigl(x-f(x-1)\bigr)}{2},&amp;x\ge 0.\end{cases}</span></p><a class="back" href="index.html#main"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+ 返回首页</a></article></main><footer>© 2026 Dispher<span>·</span><a href="https://github.com/Dispher1343">GitHub</a><a class="up" href="#top" title="回到顶部" aria-label="回到顶部"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+</a></footer>
+<dialog aria-label="搜索文章"><div class="finder"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+<input type="search" autofocus aria-label="搜索关键词" placeholder="搜索文章…"><button id="close" title="关闭搜索" aria-label="关闭搜索"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div><div id="results" aria-live="polite"></div></dialog></body></html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 350" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="26" fill="#e5eef5">
+  <title>点火推迟 1/16 小时，烧完推迟 1/32 小时</title>
+  <rect width="768" height="350" fill="#09121e"/>
+  <g stroke="#62788d" stroke-width="2" stroke-dasharray="5 6"><path d="M72 104V235M384 104V235M696 104V235"/></g>
+  <g stroke-width="4"><path d="M72 104H696M150 235H696" stroke="#bbcfdd"/><path d="M72 104H384M150 235H423" stroke="#f7c679"/></g>
+  <g text-anchor="middle" fill="#c2d7e5" font-size="22"><text x="81" y="35">点另一头</text><text x="384" y="35">实际烧完</text><text x="646" y="35">单头烧完</text></g>
+  <g fill="#7bcff6"><circle cx="72" cy="104" r="9"/><circle cx="150" cy="235" r="9"/></g>
+  <g fill="#f7c679"><circle cx="384" cy="104" r="10"/><circle cx="423" cy="235" r="10"/></g>
+  <g fill="#09121e" stroke="#bbcfdd" stroke-width="3"><circle cx="696" cy="104" r="8"/><circle cx="696" cy="235" r="8"/></g>
+  <g text-anchor="middle">
+    <text x="72" y="82" fill="#7bcff6">5/4</text><text x="384" y="82" fill="#f7c679">3/2</text><text x="696" y="82">7/4</text>
+    <text x="150" y="279" fill="#7bcff6">21/16</text><text x="423" y="279" fill="#f7c679">49/32</text><text x="696" y="279">7/4</text>
+  </g>
+  <path d="M72 118L150 220" stroke="#7bcff6" stroke-width="3"/><path d="M150 220l-17-9 13-10Z" fill="#7bcff6"/>
+  <path d="M384 118L423 220" stroke="#f7c679" stroke-width="3"/><path d="M423 220l-14-13 14-6Z" fill="#f7c679"/>
+  <text x="143" y="174" fill="#7bcff6">+1/16</text><text x="431" y="174" fill="#f7c679">+1/32</text>
+  <text x="724" y="324" text-anchor="end" font-size="22" fill="#a1b5c6">单位：小时</text>
+</svg>
