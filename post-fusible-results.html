@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃烧数相关结论汇总 · Dispher</title><meta name="description" content="伪燃烧数函数的 −log₂ f(x) 表：从 3 到 6，步长 1/32，列出 97 项数值、估算和下界。">
+<meta name="theme-color" content="#000000"><link rel="icon" href="assets/orbit.png"><link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/search.js"></script><script defer src="assets/site.js"></script></head>
+<body class="inside"><header id="top"><div class="topbar"><a class="logo" href="index.html"><img src="assets/orbit.png" width="32" height="32" alt="">Dispher</a>
+<nav id="nav"><a href="index.html" >首页</a><a href="archives.html" >归档</a><a href="categories.html" >分类</a><a href="tags.html" >标签</a><a href="about.html" >关于</a></nav><div class="tools"><button id="search" title="搜索文章" aria-label="搜索文章"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+</button>
+<button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg>
+<!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div></div>
+<div class="headline"><h1>燃烧数相关结论汇总</h1></div></header>
+<main id="main"><article class="prose"><div class="meta"><time><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-calendar-days"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" />
+</svg>
+2026-12-28</time><a href="categories.html#%E6%95%B0%E5%AD%A6"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-folder"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg>
+数学</a><span><a href="tags.html#%E7%87%83%E7%83%A7%E6%95%B0">#燃烧数</a> <a href="tags.html#FGH">#FGH</a></span></div><h2 id="log2-f"><span class="math" data-display="1">-\log_2 f(x)</span> 完整表：从 3 到 6</h2>
+<p>步长 <span class="math" data-display="1">1/32=0.03125</span>，含两个端点，共 <strong>97 项</strong>。</p>
+<p><span class="math" data-display="2">f(x)=\begin{cases}-x,&amp;x&lt;0,\\[3pt]\dfrac{f\bigl(x-f(x-1)\bigr)}{2},&amp;x\ge 0.\end{cases}</span></p>
+<p><strong>读表：</strong> <span class="math" data-display="1">=</span> 为精确值，<span class="math" data-display="1">\approx</span> 为舍入值或估算，<span class="math" data-display="1">\ge</span> 为下界，<span class="math" data-display="1">\gtrsim</span> 为估计的下限。后者不是严格不等式，也不表示两边接近。</p>
+<p>指数塔以 <span class="math" data-display="1">10</span> 为底。<span class="math" data-display="1">3.75\le x&lt;4.5</span> 使用数值或启发式估算，指数和塔顶的显示位数不代表原数的相对精度。FGH 的输入省略了末尾的个位数加减，序数下标和迭代次数保留。</p>
+<p><a href="#x3">3 ≤ x &lt; 4</a>　<a href="#x4">4 ≤ x &lt; 5</a>　<a href="#x5">5 ≤ x ≤ 6</a>　<a href="#fgh">FGH 约定</a></p>
+<h3 id="x3">3 ≤ x &lt; 4 · 十进制与科学记数法</h3>
+<div aria-labelledby="x3" class="result-table" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math" data-display="1">x</span></th>
+<th style="text-align: left;"><span class="math" data-display="1">-\log_2 f(x)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><span class="math" data-display="1">=1\,541\,023\,937</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.03125</td>
+<td style="text-align: left;"><span class="math" data-display="1">=1\,541\,026\,220</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.0625</td>
+<td style="text-align: left;"><span class="math" data-display="1">=3\,082\,047\,371</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.09375</td>
+<td style="text-align: left;"><span class="math" data-display="1">=4\,623\,070\,805</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.125</td>
+<td style="text-align: left;"><span class="math" data-display="1">=15\,410\,234\,844</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.15625</td>
+<td style="text-align: left;"><span class="math" data-display="1">=27\,738\,422\,317</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.1875</td>
+<td style="text-align: left;"><span class="math" data-display="1">=138\,692\,109\,575</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.21875</td>
+<td style="text-align: left;"><span class="math" data-display="1">=1\,359\,182\,669\,414</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.25</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 8.22415153631\times10^{23}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.28125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 1.64483030726\times10^{24}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.3125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 1.15138121508\times10^{25}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.34375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 1.49679557961\times10^{26}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 6.74766167568\times10^{45}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.40625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 1.21457910162\times10^{47}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.4375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 2.02928149755\times10^{75}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.46875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 4.64089546201\times10^{112}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 1.87012178880\times10^{4\,378}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.53125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 5.42335318752\times10^{4\,379}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.5625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 1.12824709318\times10^{4\,430}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.59375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 2.38661794940\times10^{4\,490}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 1.58434609941\times10^{16\,155}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.65625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 8.98662184307\times10^{16\,239}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.6875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 5.11696155402\times10^{39\,331}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.71875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 3.87454271951\times10^{78\,067}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 7.69853059539\times10^{1\,197\,157\,718}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.78125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 2.14939874048\times10^{1\,197\,277\,798}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.8125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 3.63112913351\times10^{6\,448\,327\,997}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.84375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 2.99083123777\times10^{20\,675\,383\,259}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{6.98070331483\times10^{18}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.90625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{6.15312297043\times10^{19}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.9375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{6.61551669237\times10^{34}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3.96875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{1.08059462852\times10^{59}}</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="x4">4 ≤ x &lt; 5 · 指数塔与有限层 FGH</h3>
+<div aria-labelledby="x4" class="result-table" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math" data-display="1">x</span></th>
+<th style="text-align: left;"><span class="math" data-display="1">-\log_2 f(x)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{1.0501\times10^{28}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.03125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{1.0501\times10^{28}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.0625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{8.6949\times10^{28}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.09375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{2.9925\times10^{29}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{8.3910\times10^{58}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.15625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{4.9601\times10^{59}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.1875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{1.8196\times10^{92}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.21875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{3.2828\times10^{128}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.25</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{10^{2.3602\times10^{49}}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.28125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{10^{9.5630\times10^{49}}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.3125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{10^{6.4995\times10^{99}}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.34375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{10^{1.6478\times10^{152}}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{10^{10^{2.0570\times10^{93}}}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.40625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{10^{10^{6.1970\times10^{187}}}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.4375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{10^{10^{10^{3.0743\times10^{152}}}}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.46875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\approx 10^{10^{10^{10^{10^{10^{2.4126\times10^{227}}}}}}}</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: left;"><span class="math" data-display="1">\ge F_{3}(1.87012178880\times10^{4\,378})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.53125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\ge F_{3}(1.084670637504\times10^{4\,380})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.5625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\ge F_{3}(10^{3.39636217564\times10^{4\,429}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.59375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\ge F_{3}(10^{10^{7.18443590956\times10^{4\,489}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\ge F_{3}^{\circ 2}(1.58434609941\times10^{16\,155})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.65625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\ge F_{3}^{\circ 2}(10^{2.70524273445\times10^{16\,239}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.6875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\ge F_{3}^{\circ 3}(5.11696155401\times10^{39\,331})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.71875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\ge F_{3}^{\circ 4}(3.87454271951\times10^{78\,067})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.75</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{4}(7.69853058\times10^{1\,197\,157\,718})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.78125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{4}(F_{3}(2.14939873\times10^{1\,197\,277\,798}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.8125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{4}^{\circ 2}(3.63112912\times10^{6\,448\,327\,997})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.84375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{4}^{\circ 3}(2.99083122\times10^{20\,675\,383\,259})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{5}(4.44467672\times10^{6\,980\,703\,314\,828\,281\,258})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.90625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{5}^{\circ 2}(4.56569522\times10^{61\,531\,229\,704\,288\,737\,403})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.9375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{6}(10^{6.61551668\times10^{34}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4.96875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{7}(10^{1.08059461\times10^{59}})</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="x5">5 ≤ x ≤ 6 · 超限层 FGH</h3>
+<div aria-labelledby="x5" class="result-table" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math" data-display="1">x</span></th>
+<th style="text-align: left;"><span class="math" data-display="1">-\log_2 f(x)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega}(10^{10^{1.050\times10^{28}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.03125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega}(F_{6}(10^{10^{1.050\times10^{28}}}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.0625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega}^{\circ 2}(10^{10^{8.694\times10^{28}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.09375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega}^{\circ 3}(10^{10^{2.992\times10^{29}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega+1}(10^{10^{8.391\times10^{58}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.15625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega+1}^{\circ 2}(10^{10^{4.960\times10^{59}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.1875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega+2}(10^{10^{1.819\times10^{92}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.21875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega+3}(10^{10^{3.282\times10^{128}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.25</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega\cdot 2}(10^{10^{10^{2.360\times10^{49}}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.28125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega\cdot 2}^{\circ 2}(10^{10^{10^{9.563\times10^{49}}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.3125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega\cdot 2+1}(10^{10^{10^{6.499\times10^{99}}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.34375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega\cdot 2+2}(10^{10^{10^{1.647\times10^{152}}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega\cdot 3}(10^{10^{10^{10^{2.057\times10^{93}}}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.40625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega\cdot 3+1}(10^{10^{10^{10^{6.197\times10^{187}}}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.4375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega\cdot 4}(10^{10^{10^{10^{10^{3.074\times10^{152}}}}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.46875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega\cdot 5}(10^{10^{10^{10^{10^{10^{2.412\times10^{227}}}}}}})</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.5</td>
+<td style="text-align: left;"><span class="math" data-display="1">\ge F_{\omega^{2}}(F_{3}(1.87012178880\times10^{4\,378}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.53125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{2}+1}(F_{3}(1.084670637504\times10^{4\,380}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.5625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{2}+\omega}(F_{3}(10^{3.39636217564\times10^{4\,429}}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.59375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{2}+\omega\cdot 2}(F_{3}(10^{10^{7.18443590956\times10^{4\,489}}}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{2}\cdot 2}(F_{3}^{\circ 2}(1.58434609941\times10^{16\,155}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.65625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{2}\cdot 2+\omega}(F_{3}^{\circ 2}(10^{2.70524273445\times10^{16\,239}}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.6875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{2}\cdot 3}(F_{3}^{\circ 3}(5.11696155401\times10^{39\,331}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.71875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{2}\cdot 4}(F_{3}^{\circ 4}(3.87454271951\times10^{78\,067}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.75</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{3}}(F_{4}(7.69853058\times10^{1\,197\,157\,718}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.78125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{3}+\omega^{2}}(F_{4}(F_{3}(2.14939873\times10^{1\,197\,277\,798})))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.8125</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{3}\cdot 2}(F_{4}^{\circ 2}(3.63112912\times10^{6\,448\,327\,997}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.84375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{3}\cdot 3}(F_{4}^{\circ 3}(2.99083122\times10^{20\,675\,383\,259}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{4}}(F_{5}(4.44467672\times10^{6\,980\,703\,314\,828\,281\,258}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.90625</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{4}\cdot 2}(F_{5}^{\circ 2}(4.56569522\times10^{61\,531\,229\,704\,288\,737\,403}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.9375</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{5}}(F_{6}(10^{6.61551668\times10^{34}}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.96875</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{6}}(F_{7}(10^{1.08059461\times10^{59}}))</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;"><span class="math" data-display="1">\gtrsim F_{\omega^{\omega}}(F_{\omega}(10^{10^{1.050\times10^{28}}}))</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr />
+<p><a id="fgh"></a></p>
+<p><strong>FGH 约定：</strong> <span class="math" data-display="1">F_0(n)=n+1</span>，<span class="math" data-display="1">F_{\alpha+1}(n)=F_\alpha^{\circ n}(n)</span>，<span class="math" data-display="1">F_\lambda(n)=F_{\lambda[n]}(n)</span>。上标 <span class="math" data-display="1">\circ k</span> 表示迭代 <span class="math" data-display="1">k</span> 次。例如 <span class="math" data-display="1">F_2(n)=n\cdot2^n</span>，<span class="math" data-display="1">F_\omega(n)=F_n(n)</span>。</p>
+<p>基本列取 <span class="math" data-display="1">(\beta+\omega^{\gamma+1})[n]=\beta+\omega^\gamma\cdot n</span>，<span class="math" data-display="1">(\beta+\omega^\lambda)[n]=\beta+\omega^{\lambda[n]}</span>，其中 <span class="math" data-display="1">\lambda</span> 是极限序数，分解取 Cantor 标准形的最后一项。</p><a class="back" href="index.html#main"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+ 返回首页</a></article></main><footer>© 2026 Dispher<span>·</span><a href="https://github.com/Dispher1343">GitHub</a><a class="up" href="#top" title="回到顶部" aria-label="回到顶部"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+</a></footer>
+<dialog aria-label="搜索文章"><div class="finder"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+<input type="search" autofocus aria-label="搜索关键词" placeholder="搜索文章…"><button id="close" title="关闭搜索" aria-label="关闭搜索"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div><div id="results" aria-live="polite"></div></dialog></body></html>

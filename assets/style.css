@@ -61,6 +61,12 @@ footer{justify-content:center;position:relative;gap:12px;color:var(--soft);font-
 .prose img{max-width:100%}
 .prose table{width:100%;border-collapse:collapse}
 .prose :is(th,td){border-bottom:1px solid var(--line);text-align:left;padding:6px 12px}
+.prose .result-table{overflow-x:auto;max-width:100%;font-variant-numeric:tabular-nums;scrollbar-color:#65788c #09121e}
+.result-table :is(th,td){white-space:nowrap;padding:10px 14px}
+.result-table :is(th,td):first-child{position:sticky;left:0;width:1%;background:#0a131e;color:#aed8ef;border-right:1px solid var(--line)}
+.result-table th{color:var(--accent);background:#0a131e}
+.result-table tr:hover td{background-color:#12202f}
+@media(max-width:620px){.result-table :is(th,td){padding:9px 7px;font-size:14px}}
 .prose code,pre{font-size:15px;background:var(--tint);padding:3px 5px;border-radius:4px}
 .prose pre,.katex-display{overflow-x:auto;padding:14px}
 @media(max-width:520px){.prose .math[data-display="2"]{font-size:14px}.prose .katex-display{padding:10px 0}}
