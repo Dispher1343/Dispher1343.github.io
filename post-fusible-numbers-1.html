@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>燃烧数（一） · Dispher</title><meta name="description" content="烧两根绳子可以量出 15 分钟，但 1/4 并不是燃烧数。">
+<title>燃烧数（一）：从烧绳子到伪燃烧数函数 · Dispher</title><meta name="description" content="从经典的烧绳子计时谜题出发，一步步推导出燃烧数的严格定义，并构造出方便分析的伪燃烧数函数。">
 <meta name="theme-color" content="#000000"><link rel="icon" href="assets/orbit.png"><link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/katex/katex.min.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/search.js"></script><script defer src="assets/site.js"></script></head>
 <body class="inside"><header id="top"><div class="topbar"><a class="logo" href="index.html"><img src="assets/orbit.png" width="32" height="32" alt="">Dispher</a>
@@ -55,7 +55,7 @@
   <path d="m6 6 12 12" />
 </svg>
 </button></div></div>
-<div class="headline"><h1>燃烧数（一）</h1></div></header>
+<div class="headline"><h1>燃烧数（一）：从烧绳子到伪燃烧数函数</h1></div></header>
 <main id="main"><article class="prose"><div class="meta"><time><!-- @license lucide-static v0.468.0 - ISC -->
 <svg aria-hidden="true"
   class="lucide lucide-calendar-days"
@@ -80,7 +80,7 @@
   <path d="M12 18h.01" />
   <path d="M16 18h.01" />
 </svg>
-2026-12-28</time><a href="categories.html#%E6%95%B0%E5%AD%A6"><!-- @license lucide-static v0.468.0 - ISC -->
+2026-12-29</time><a href="categories.html#%E6%95%B0%E5%AD%A6"><!-- @license lucide-static v0.468.0 - ISC -->
 <svg aria-hidden="true"
   class="lucide lucide-folder"
   xmlns="http://www.w3.org/2000/svg"
@@ -95,116 +95,194 @@
 >
   <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
 </svg>
-数学</a><span><a href="tags.html#%E7%87%83%E7%83%A7%E6%95%B0">#燃烧数</a> <a href="tags.html#%E9%80%92%E5%BD%92">#递归</a></span></div><p>有两根绳子，粗细不均匀，每根从一头点着都要烧一个小时。怎么用它们计时 45 分钟？</p>
-<p>同时点着甲的两头和乙的一头。等甲烧完，过去了半小时，这时再把乙的另一头点着，乙还能烧 15 分钟。</p>
-<p><img alt="甲从第 0 分钟起两头烧，乙先单头烧 30 分钟，再两头烧 15 分钟。" src="assets/fusible/two-ropes.svg" /></p>
-<p>图里横着量的是时间。第 30 分钟去看乙，没准它已经烧掉了九成，剩下的一成却还够一个火头烧半小时。所谓「还剩一半」，说的是单头烧完还要花的时间。</p>
-<p>照这个办法，其实也能计时 15 分钟，从甲烧完开始算就行。可要是规定从第一次点火算起，哪怕给再多的绳子，也没法让一根绳子在第 15 分钟烧完。最快也得半小时。</p>
-<p>下面都从第一次点火算起。此后只能在某根绳子烧完的瞬间点火，每次可以点任意多个绳头。不能剪绳，也不能掐火。一次计时可以用任意有限根绳子。</p>
-<h2>燃烧数</h2>
-<p>绳子粗细不匀，两个火头相遇的地方未必在正中间。倒过来想，假如只从左边点火，火头得先烧完相遇点左边的那一段，再烧完右边的那一段，合起来正好一小时。这里假定同一段绳子从哪个方向烧都一样费时，两个火头也互不影响。</p>
-<p>所以，即使两头不同时点，两个火头各自烧的时间加起来也总是一小时。</p>
-<p>以下都以小时为单位，从第一次点火算起。比如甲烧完的时刻记作 <span class="math" data-display="1">1/2</span>，乙烧完的时刻记作 <span class="math" data-display="1">3/4</span>。设一根绳子的两头分别在 <span class="math" data-display="1">a,b</span> 时点着，整根绳子在 <span class="math" data-display="1">t</span> 时烧完，就有</p>
-<p><span class="math" data-display="2">(t-a)+(t-b)=1.</span></p>
-<p>于是有了一个二元运算，记作</p>
-<p><span class="math" data-display="2">a\mathbin{\sim}b=\frac{a+b+1}{2}.</span></p>
-<p>这个运算有个限制，<span class="math" data-display="1">|a-b|\le 1</span>。比如把 <span class="math" data-display="1">0</span> 和 <span class="math" data-display="1">3/2</span> 代进右边的式子，得到 <span class="math" data-display="1">5/4</span>。这就怪了：另一头要等到 <span class="math" data-display="1">3/2</span> 才点，绳子怎么能在 <span class="math" data-display="1">5/4</span> 就烧完？其实从 <span class="math" data-display="1">0</span> 开始单头烧，到 <span class="math" data-display="1">1</span> 就已经烧光了。</p>
-<p>取等号倒无妨，<span class="math" data-display="1">0\mathbin{\sim}1=1</span>。恰好在准备点第二头的那一刻，第一头已经烧到了底。把这种情形算进去也不会多出新的时刻。</p>
-<p>现在可以定义<strong>燃烧数</strong>了：</p>
+数学</a><span><a href="tags.html#%E7%87%83%E7%83%A7%E6%95%B0">#燃烧数</a> <a href="tags.html#%E9%80%92%E5%BD%92">#递归</a></span></div><p>假设我们在一个屋子里，没有任何钟表或者窗户，没法靠看时间或看天色来判断过了多久。手头只有一堆粗细不均匀、材质也不一定处处相同的绳子，唯一知道的是：<strong>每一根绳子从一头点燃，烧完都恰好是 1 小时</strong>。没有剪刀，也不能中途掐灭火焰。</p>
+<p>只靠烧这些绳子，我们能精确测量出哪些时间？</p>
+<p>先看最容易想到的情况：<strong>任意整数个小时都可以</strong>。做法很直接：先从一头点燃第一根绳子，等它彻底烧完，就量出了 <strong>1 小时</strong>；就在它熄灭的那一瞬间，立刻点燃第二根绳子的一头，等第二根烧完，就是 <strong>2 小时</strong>。这样一根接一根地单头接力下去，1 小时、2 小时、3 小时……任何整数个小时都能精确量出来。</p>
+<p>那比 1 小时更短的时间呢？比如<strong>半小时（30 分钟）也可以</strong>。由于绳子粗细不均匀，直接把绳子对折或剪半是没用的——半米长的细绳可能几分钟就烧完了，另一半粗绳却要烧五十多分钟。但只要<strong>同时点燃同一根绳子的两头</strong>，它就一定会在第 <strong>30 分钟</strong> 烧完。</p>
+<p>你可能会疑惑：绳子粗细不均，凭什么两头一起烧就刚好让时间减半？</p>
+<p>假设一根绳子左半段特别细、烧得飞快，右半段特别粗、烧得极慢。两头同时点着烧完时，左火头可能烧掉了 90% 的长度，右火头只烧掉了 10%。但这并不影响结论——两头同时烧决定的是各自烧了多久，而不是烧了多长。</p>
+<p>把一根绳子分成无数极短的小段。只要满足一个很自然的物理假定——<strong>同一小段绳子，从左往右烧和从右往左烧花的时间一样，而且两个火头在相遇前互不干扰</strong>——事情就很清楚了：</p>
+<ul>
+<li>只点一头时，火头要从头到尾依次烧完每一小段，总耗时是 <span class="math" data-display="1">1</span> 小时。</li>
+<li>两头同时点时，左火头从左往右烧，右火头从右往左烧。无论它们在什么位置相遇（哪怕非常偏左或非常偏右），左火头烧过的部分加上右火头烧过的部分，合起来刚好就是整根绳子。</li>
+</ul>
+<p>既然两个火头同时出发、同时熄灭，而它们共同烧完的总时间等于单头燃烧的 <span class="math" data-display="1">1</span> 小时，那么每个火头各自烧的时间就必然是 <span class="math" data-display="1">30</span> 分钟（<span class="math" data-display="1">\frac{1}{2}</span> 小时）。</p>
+<p>有了 1 小时和半小时，我们还可以让多根绳子<strong>接力</strong>，量出更精细的时间——比如经典的 <strong>45 分钟</strong>：</p>
 <ol>
-<li><span class="math" data-display="1">0</span> 是燃烧数。</li>
-<li>若 <span class="math" data-display="1">a,b</span> 都是燃烧数，且 <span class="math" data-display="1">|a-b|\le 1</span>，则 <span class="math" data-display="1">a\mathbin{\sim}b</span> 也是燃烧数。</li>
+<li>第 0 分钟，同时点着<strong>甲绳的两头</strong>和<strong>乙绳的一头</strong>。</li>
+<li>甲绳两头同时烧，会在第 30 分钟烧完。</li>
+<li>就在甲绳熄灭的那一瞬间，立刻点着<strong>乙绳的另一头</strong>。此时乙绳已经单头烧了半小时，剩下还够单头烧 30 分钟；现在两头同时烧，剩下的时间再减半成 15 分钟，于是乙绳会在第 <span class="math" data-display="1">30 + 15 = 45</span> 分钟时彻底烧完。</li>
 </ol>
-<p>从 <span class="math" data-display="1">0</span> 出发，有限次使用第二条得到的数，连同 <span class="math" data-display="1">0</span> 本身，就是全部燃烧数。现在回头看甲、乙烧完的时刻：<span class="math" data-display="1">1/2</span> 和 <span class="math" data-display="1">3/4</span> 都是燃烧数，它们的差 <span class="math" data-display="1">1/4</span> 却不是，因为两个非负数做一次 <span class="math" data-display="1">\sim</span> 运算，结果至少是 <span class="math" data-display="1">1/2</span>。</p>
-<p>乙烧完的时刻写成算式就是</p>
-<p><span class="math" data-display="2">0\mathbin{\sim}(0\mathbin{\sim}0)=\frac34.</span></p>
-<p>其中每个 <span class="math" data-display="1">\sim</span> 对应一根绳子。要量出 <span class="math" data-display="1">a\mathbin{\sim}b</span>，可以分两拨绳子同时开始计时，分别在 <span class="math" data-display="1">a,b</span> 时点着新绳的两头。反过来，给定一个计时方案，沿着点火的顺序往回追，就能把每根绳子烧完的时刻写成这样的算式。</p>
-<p>还有一种情况：一根绳子只点了一头。定义里没单列这一条，因为等一小时可以分两次各等半小时：</p>
-<p><span class="math" data-display="2">a+1=(a\mathbin{\sim}a)\mathbin{\sim}(a\mathbin{\sim}a).</span></p>
-<h2>再添一根绳子</h2>
-<p>照开头的办法烧甲、乙，手头就有了三个能用来点火的时刻：<span class="math" data-display="1">0</span>、<span class="math" data-display="1">1/2</span>、<span class="math" data-display="1">3/4</span>。现在添一根丙，规定它的一头等乙烧完再点。另一头什么时候点？</p>
-<p>假如一开始就点，等乙烧完，丙还够单头烧 <span class="math" data-display="1">1/4</span> 小时。改成两头烧，只需再等 <span class="math" data-display="1">1/8</span> 小时。丙烧完的时刻就是 <span class="math" data-display="1">3/4+1/8=7/8</span>。</p>
-<p>假如等甲烧完才点，等到乙也烧完，丙才烧了 <span class="math" data-display="1">1/4</span> 小时，还够单头烧 <span class="math" data-display="1">3/4</span> 小时。改成两头烧，还得等 <span class="math" data-display="1">3/8</span> 小时。丙烧完的时刻就成了 <span class="math" data-display="1">3/4+3/8=9/8</span>。</p>
-<p>把这两种烧法并排写出来：</p>
-<p><span class="math" data-display="2">0\mathbin{\sim}\frac34=\frac78,\qquad \frac12\mathbin{\sim}\frac34=\frac98.</span></p>
-<p><img alt="两次都在 3/4 时点另一头，烧完时刻分别为 7/8 和 9/8，恰好分列在一小时的两侧。" src="assets/fusible/compare.svg" /></p>
-<p>一头晚点了 <span class="math" data-display="1">1/2</span> 小时，最后却只晚了 <span class="math" data-display="1">1/4</span> 小时。这从算式里也看得出来，<span class="math" data-display="1">a</span> 和 <span class="math" data-display="1">b</span> 各占一半。还有个更方便的看法：把式子写成</p>
+<p>顺着刚才的办法，其实我们还能量出 15 分钟——只要从甲绳烧完时开始计时，到乙绳烧完为止就行了。</p>
+<p><strong>但如果把规则收紧一点呢？</strong> 假设现在要求：<strong>所有计时都必须从“第一次点火”的 <span class="math" data-display="1">0</span> 时刻算起，而且只能靠某根绳子“彻底烧完”的瞬间来报时。</strong></p>
+<p>在这条规定下，15 分钟就突然变得量不出来了。哪怕给你一万根绳子，也不可能让其中任何一根在第 15 分钟烧完：任何一根绳子一旦点燃，哪怕从一开始就两头一起烧，最快也要 <span class="math" data-display="1">30</span> 分钟才能烧尽；如果等 <span class="math" data-display="1">30</span> 分钟后再点，烧完的时刻只会更晚。</p>
+<p>正是这个“从 <span class="math" data-display="1">0</span> 时刻算起”的限制，把一道智力题变成了一个有意思的数学问题：<strong>到底哪些时刻，是可以用烧绳子精确量出来的？</strong></p>
+<hr />
+<h2>一、什么是“燃烧数”？</h2>
+<p>为了方便讨论，我们把烧绳子的规则用统一的语言写下来：</p>
+<ul>
+<li>以<strong>小时</strong>为单位，把第一次点火的时刻记为 <span class="math" data-display="1">0</span>。</li>
+<li>每根绳子单头烧完都恰好需要 <span class="math" data-display="1">1</span> 小时。</li>
+<li>只能在 <span class="math" data-display="1">0</span> 时刻，或者<strong>在某根绳子刚好烧完的瞬间</strong>点火；每次可以同时点着任意多个绳头。</li>
+<li>不能剪断绳子，也不能中途掐灭火焰。</li>
+<li>一次计时可以使用任意有限根绳子。</li>
+</ul>
+<p>先用几个具体的例子热热身，看看从 <span class="math" data-display="1">0</span> 时刻出发能陆续量出哪些时刻：</p>
+<ul>
+<li><strong>甲绳</strong>（两头都在 <span class="math" data-display="1">0</span> 时刻点）：烧完时刻是 <span class="math" data-display="1">\frac{1}{2}</span> 小时（30 分钟）。</li>
+<li><strong>乙绳</strong>（一头在 <span class="math" data-display="1">0</span> 时刻点，另一头等甲烧完即 <span class="math" data-display="1">\frac{1}{2}</span> 时刻点）：到 <span class="math" data-display="1">\frac{1}{2}</span> 时刻时，它已经单头烧了半小时，还剩 <span class="math" data-display="1">\frac{1}{2}</span> 小时的燃烧时间；此时点着另一头，剩下的时间减半成 <span class="math" data-display="1">\frac{1}{4}</span> 小时，所以乙绳在 <span class="math" data-display="1">\frac{1}{2} + \frac{1}{4} = \frac{3}{4}</span> 小时（45 分钟）烧完。</li>
+<li><strong>再来一根绳子</strong>（一头在 <span class="math" data-display="1">0</span> 时刻点，另一头等乙烧完即 <span class="math" data-display="1">\frac{3}{4}</span> 时刻点）：到 <span class="math" data-display="1">\frac{3}{4}</span> 时刻时，它还剩 <span class="math" data-display="1">\frac{1}{4}</span> 小时的燃烧时间；点着另一头后，剩下的时间再减半成 <span class="math" data-display="1">\frac{1}{8}</span> 小时，所以它会在 <span class="math" data-display="1">\frac{3}{4} + \frac{1}{8} = \frac{7}{8}</span> 小时（52.5 分钟）烧完。</li>
+</ul>
+<p>你会发现每次的算法都一样。现在把它写成一般公式：假设一根绳子的两头分别在时刻 <span class="math" data-display="1">a</span> 和时刻 <span class="math" data-display="1">b</span> 被点燃（不妨设 <span class="math" data-display="1">a \le b</span>，也就是先点 <span class="math" data-display="1">a</span>，再点 <span class="math" data-display="1">b</span>），整根绳子在时刻 <span class="math" data-display="1">t</span> 烧完。</p>
+<ul>
+<li>先点燃的那一头，从 <span class="math" data-display="1">a</span> 时刻烧到 <span class="math" data-display="1">t</span> 时刻，烧了 <span class="math" data-display="1">t - a</span> 小时；</li>
+<li>后点燃的那一头，从 <span class="math" data-display="1">b</span> 时刻烧到 <span class="math" data-display="1">t</span> 时刻，烧了 <span class="math" data-display="1">t - b</span> 小时；</li>
+<li>两个火头合起来刚好烧完整根绳子，所以它们各自烧的时间加起来等于 <span class="math" data-display="1">1</span> 小时：</li>
+</ul>
+<p><span class="math" data-display="2">(t - a) + (t - b) = 1.</span></p>
+<p>解出 <span class="math" data-display="1">t</span>，就得到了一个简洁的公式。为了后面写起来方便，我们把这个运算记作 <span class="math" data-display="1">\sim</span>：</p>
+<p><span class="math" data-display="2">a \mathbin{\sim} b = \frac{a + b + 1}{2}.</span></p>
+<p>用它验算一下刚才的乙绳：<span class="math" data-display="1">0 \mathbin{\sim} \frac{1}{2} = \frac{0 + 1/2 + 1}{2} = \frac{3}{4}</span>，完全一致。</p>
+<p>不过，这个公式不能随便套。如果先点燃一头后，等了太久才去点另一头，绳子早就烧光了。比如把 <span class="math" data-display="1">a = 0</span> 和 <span class="math" data-display="1">b = 3/2</span> 代进公式，会算出 <span class="math" data-display="1">t = 5/4</span>——这显然不成立，因为从 <span class="math" data-display="1">0</span> 时刻单头烧，到 <span class="math" data-display="1">1</span> 时刻绳子就已经烧尽，根本等不到 <span class="math" data-display="1">3/2</span> 时刻去点第二头。</p>
+<p>因此，两头的点火时间差不能超过 <span class="math" data-display="1">1</span> 小时，必须满足</p>
+<p><span class="math" data-display="2">|a - b| \le 1.</span></p>
+<p>（如果刚好取等号，比如 <span class="math" data-display="1">a = 0, b = 1</span>，公式给出 <span class="math" data-display="1">0 \mathbin{\sim} 1 = 1</span>，对应在第一头刚好烧尽的瞬间去点第二头，结果完全合理。）</p>
+<p>有了这个运算，就可以正式定义<strong>燃烧数（Fusible Numbers）</strong>了：</p>
+<ol>
+<li><strong><span class="math" data-display="1">0</span> 是燃烧数</strong>（代表计时的起点）。</li>
+<li><strong>如果 <span class="math" data-display="1">a</span> 和 <span class="math" data-display="1">b</span> 都是燃烧数，且 <span class="math" data-display="1">|a - b| \le 1</span>，那么 <span class="math" data-display="1">a \mathbin{\sim} b = \dfrac{a + b + 1}{2}</span> 也是燃烧数。</strong></li>
+</ol>
+<p>从 <span class="math" data-display="1">0</span> 出发，经过有限次这样的运算能得到的所有数，连同 <span class="math" data-display="1">0</span> 本身，就是全部的燃烧数。</p>
+<p>你可能会问：如果某根绳子自始至终只点一头，让它慢慢烧满 <span class="math" data-display="1">1</span> 小时（得到 <span class="math" data-display="1">a + 1</span>），为什么定义里没有单独列出这一条？其实不需要，因为单头烧 <span class="math" data-display="1">1</span> 小时可以用两根两头烧的绳子接力代替：先两头烧半小时得到 <span class="math" data-display="1">a \mathbin{\sim} a = a + \frac{1}{2}</span>，再在半小时后两头点另一根，就能得到 <span class="math" data-display="1">a + 1</span>：</p>
+<p><span class="math" data-display="2">(a \mathbin{\sim} a) \mathbin{\sim} (a \mathbin{\sim} a) = a + 1.</span></p>
+<p>另外，回到上一节最后的问题：为什么 <span class="math" data-display="1">1/4</span> 不是燃烧数？从公式上看一眼就明白了：只要 <span class="math" data-display="1">a</span> 和 <span class="math" data-display="1">b</span> 都不是负数，算出来的 <span class="math" data-display="1">\frac{a + b + 1}{2}</span> 至少也是 <span class="math" data-display="1">\frac{1}{2}</span>。所以除了起点 <span class="math" data-display="1">0</span> 之外，所有燃烧数都大于或等于 <span class="math" data-display="1">1/2</span>，区间 <span class="math" data-display="1">(0, 1/2)</span> 里一个燃烧数也没有。</p>
+<hr />
+<h2>二、一个半小时之后</h2>
+<p>上一节量出了 <span class="math" data-display="1">1/2</span>、<span class="math" data-display="1">3/4</span>、<span class="math" data-display="1">7/8</span>。再添一根绳子，一头在 <span class="math" data-display="1">0</span> 时点，另一头等到 <span class="math" data-display="1">7/8</span> 时点，就能量出 <span class="math" data-display="1">15/16</span>。照这样烧下去，接下来是 <span class="math" data-display="1">31/32</span>、<span class="math" data-display="1">63/64</span>……</p>
+<p>要是嫌 <span class="math" data-display="1">7/8</span> 离 <span class="math" data-display="1">1</span> 还远，多烧几根就是了。可要是想量出比一小时稍长一点的时间呢？</p>
+<p>这时添多少根也没用。每根绳子都有一头在 <span class="math" data-display="1">0</span> 时就点着了，再怎么烧也烧不过 <span class="math" data-display="1">1</span>。</p>
+<p>那就把这一头留到甲烧完再点。甲、乙还按开头的办法烧，分别在 <span class="math" data-display="1">1/2</span> 和 <span class="math" data-display="1">3/4</span> 烧完。另拿一根丙，甲烧完时点一头，乙烧完时点另一头。这样量出的是</p>
+<p><span class="math" data-display="2">\frac12\mathbin{\sim}\frac34=\frac98.</span></p>
+<p><img alt="两次都在 3/4 时点另一头。把第一头的点火时刻从 0 改成 1/2，烧完的时刻就从 7/8 变成了 9/8。" src="assets/fusible/compare.svg" /></p>
+<p>图上这两种烧法，一种比一小时少了 <span class="math" data-display="1">1/8</span>，另一种多了 <span class="math" data-display="1">1/8</span>。那么，能不能只多 <span class="math" data-display="1">1/16</span>？</p>
+<p>还真不能。先看 <span class="math" data-display="1">1/2</span> 后面的第一个燃烧数是多少。要使 <span class="math" data-display="1">a\mathbin{\sim}b&gt;1/2</span>，<span class="math" data-display="1">a,b</span> 至少有一个得是正数。上一节已经知道，正的燃烧数最小是 <span class="math" data-display="1">1/2</span>。另一个即使取 <span class="math" data-display="1">0</span>，结果也有 <span class="math" data-display="1">3/4</span>。</p>
+<p>再看最后一根绳子。要烧过 <span class="math" data-display="1">1</span>，两头都不能在 <span class="math" data-display="1">0</span> 点；要是都在 <span class="math" data-display="1">1/2</span> 点，又恰好在 <span class="math" data-display="1">1</span> 烧完。所以较早的一头最早在 <span class="math" data-display="1">1/2</span> 点，较晚的一头至少要等到 <span class="math" data-display="1">3/4</span>。只点一头就更晚了，最早也要到 <span class="math" data-display="1">3/2</span> 才烧完。可见 <span class="math" data-display="1">9/8</span> 确实是 <span class="math" data-display="1">1</span> 后面的第一个燃烧数。</p>
+<h3>从最后一根绳子往回想</h3>
+<p>现在把目标换成一个半小时。要让最后一根绳子在 <span class="math" data-display="1">3/2</span> 刚过不久就烧完，第一头该在什么时候点？</p>
+<p><span class="math" data-display="1">1/2</span> 已经太早了。哪怕另一头始终不点，也只能烧到 <span class="math" data-display="1">3/2</span>。我们刚证明了 <span class="math" data-display="1">1/2</span> 之后最早能用的时刻是 <span class="math" data-display="1">3/4</span>，就选它。</p>
+<p>假如不去点另一头，这根绳子能烧到 <span class="math" data-display="1">7/4</span>。假如在时刻 <span class="math" data-display="1">b</span> 点了另一头呢？从 <span class="math" data-display="1">b</span> 到 <span class="math" data-display="1">7/4</span> 原本还要等的那段时间，现在只要等一半。也就是说，<strong>绳子会在 <span class="math" data-display="1">b</span> 和 <span class="math" data-display="1">7/4</span> 的中点烧完。</strong></p>
+<p>这正是上一节的公式，只不过把括号换了个地方：</p>
 <p><span class="math" data-display="2">a\mathbin{\sim}b=\frac{(a+1)+b}{2}.</span></p>
-<p>假设 <span class="math" data-display="1">a\le b</span>。在时间轴上标出两个时刻：一个是点另一头的 <span class="math" data-display="1">b</span>，另一个是假如不点它，绳子本来会烧完的 <span class="math" data-display="1">a+1</span>。<strong>实际烧完的时刻就在这两点的正中间。</strong></p>
-<p>比如上图第二行，若一直不点另一头，丙会从 <span class="math" data-display="1">1/2</span> 烧到 <span class="math" data-display="1">3/2</span>。现在 <span class="math" data-display="1">3/4</span> 时就点了，取 <span class="math" data-display="1">3/4</span> 和 <span class="math" data-display="1">3/2</span> 的中点，还是 <span class="math" data-display="1">9/8</span>。下面倒过来用这个办法。</p>
-<h2>一个半小时之后</h2>
-<p>等甲烧完，再从一头烧完一根新绳子，就量出了一个半小时。比 <span class="math" data-display="1">3/2</span> 大的燃烧数里，最小的是多少？</p>
-<p>先不管最小值是否存在，试着找个比 <span class="math" data-display="1">3/2</span> 稍大的数。</p>
-<p>最后一根绳子得在 <span class="math" data-display="1">1/2</span> 之后才点。要是在 <span class="math" data-display="1">1/2</span> 就点着了一头，另一头一直不点也只能烧到 <span class="math" data-display="1">3/2</span>。手头现成有个比 <span class="math" data-display="1">1/2</span> 稍晚的时刻，就是乙烧完的 <span class="math" data-display="1">3/4</span>。</p>
-<p>从 <span class="math" data-display="1">3/4</span> 起单头烧，能烧到 <span class="math" data-display="1">7/4</span>。要让 <span class="math" data-display="1">3/2</span> 成为中点，另一个端点得是 <span class="math" data-display="1">5/4</span>。把三个数都通分成以 4 为分母的分数，就一目了然了：</p>
-<p><span class="math" data-display="2">\frac54,\quad \underbrace{\frac64}_{3/2},\quad \frac74.</span></p>
-<p>也可以直接算两个火头各烧了多久：前一头烧了 <span class="math" data-display="1">3/4</span> 小时，后一头烧了 <span class="math" data-display="1">1/4</span> 小时，合起来正好一小时。把第二次点火推迟 <span class="math" data-display="1">s</span> 小时，只要赶在绳子烧完以前，结果就是</p>
-<p><span class="math" data-display="2">\frac34\mathbin{\sim}\left(\frac54+s\right)=\frac32+\frac{s}{2}.</span></p>
-<p>所以现在要找的是比 <span class="math" data-display="1">5/4</span> 稍大的燃烧数。它比 <span class="math" data-display="1">5/4</span> 多出来的那一截，只有一半会算到最后的结果里。</p>
-<p>要超过 <span class="math" data-display="1">5/4</span>，第一头得在 <span class="math" data-display="1">5/4-1=1/4</span> 以后点。不妨选 <span class="math" data-display="1">1/2</span>。另一头若在 <span class="math" data-display="1">1</span> 时点，恰好量出 <span class="math" data-display="1">5/4</span>，于是还得找一个比 <span class="math" data-display="1">1</span> 稍大的燃烧数。</p>
-<p>要超过 <span class="math" data-display="1">1</span>，第一头就不能在开头点了，还是选 <span class="math" data-display="1">1/2</span>。两头都在 <span class="math" data-display="1">1/2</span> 时点，恰好量出 <span class="math" data-display="1">1</span>。这回只需让另一头晚于 <span class="math" data-display="1">1/2</span>，开头量出的 <span class="math" data-display="1">3/4</span> 就能用上了。</p>
-<p>刚才从 <span class="math" data-display="1">3/2</span> 倒推到了 <span class="math" data-display="1">5/4</span>、<span class="math" data-display="1">1</span>、<span class="math" data-display="1">1/2</span>。实际烧起来得倒着读。甲、乙照旧，再加三根绳子。表里的时间都以小时计，点火一栏的「甲、乙」表示甲烧完时点一头，乙烧完时点另一头。</p>
+<p>以往我们知道两头什么时候点，去算中点。现在倒过来，已知右端点是 <span class="math" data-display="1">7/4</span>，想让中点落在 <span class="math" data-display="1">3/2</span>，左端点应该在哪儿？</p>
+<p><span class="math" data-display="2">\frac54\qquad\underbrace{\frac64}_{3/2}\qquad\frac74</span></p>
+<p>在 <span class="math" data-display="1">5/4</span> 点另一头，就恰好烧到 <span class="math" data-display="1">3/2</span>。要让绳子比 <span class="math" data-display="1">3/2</span> 稍晚一点烧完，就得找个比 <span class="math" data-display="1">5/4</span> 稍晚一点的时刻去点火。</p>
+<p>于是又得添一根绳子。要让它烧过 <span class="math" data-display="1">5/4</span>，第一头就得在 <span class="math" data-display="1">1/4</span> 以后点，最早可以选 <span class="math" data-display="1">1/2</span>。单头烧能烧到 <span class="math" data-display="1">3/2</span>。照样把想要的中点写在中间：</p>
+<p><span class="math" data-display="2">1\qquad\frac54\qquad\frac32</span></p>
+<p>这回要找的是 <span class="math" data-display="1">1</span> 以后最早能点火的时刻。刚才证明的 <span class="math" data-display="1">9/8</span> 正好用上了。</p>
+<h3>五根绳子怎么点</h3>
+<p>把最后一根绳子叫作戊，为了给戊点火才添的那根叫作丁。刚才是从戊想到丁，再想到丙。按烧完的先后顺序算一遍，结果如下：</p>
 <table>
 <thead>
 <tr>
-<th>绳</th>
-<th style="text-align: right;">目标</th>
-<th>点火</th>
-<th style="text-align: right;">烧完</th>
-<th style="text-align: right;">晚了</th>
+<th style="text-align: center;">绳</th>
+<th style="text-align: center;">两头点火时刻</th>
+<th style="text-align: center;">烧完时刻</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>丙</td>
-<td style="text-align: right;"><span class="math" data-display="1">1</span></td>
-<td>甲、乙</td>
-<td style="text-align: right;"><span class="math" data-display="1">9/8</span></td>
-<td style="text-align: right;"><span class="math" data-display="1">1/8</span></td>
+<td style="text-align: center;">丙</td>
+<td style="text-align: center;"><span class="math" data-display="1">1/2</span>，<span class="math" data-display="1">3/4</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">9/8</span></td>
 </tr>
 <tr>
-<td>丁</td>
-<td style="text-align: right;"><span class="math" data-display="1">5/4</span></td>
-<td>甲、丙</td>
-<td style="text-align: right;"><span class="math" data-display="1">21/16</span></td>
-<td style="text-align: right;"><span class="math" data-display="1">1/16</span></td>
+<td style="text-align: center;">丁</td>
+<td style="text-align: center;"><span class="math" data-display="1">1/2</span>，<span class="math" data-display="1">9/8</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">21/16</span></td>
 </tr>
 <tr>
-<td>戊</td>
-<td style="text-align: right;"><span class="math" data-display="1">3/2</span></td>
-<td>乙、丁</td>
-<td style="text-align: right;"><span class="math" data-display="1">49/32</span></td>
-<td style="text-align: right;"><span class="math" data-display="1">1/32</span></td>
+<td style="text-align: center;">戊</td>
+<td style="text-align: center;"><span class="math" data-display="1">3/4</span>，<span class="math" data-display="1">21/16</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">49/32</span></td>
 </tr>
 </tbody>
 </table>
-<p><img alt="五根绳子共用一条时间轴。甲、乙、丙、丁、戊分别在 1/2、3/4、9/8、21/16、49/32 时烧完。" src="assets/fusible/five-ropes.svg" /></p>
-<p>从图里的实心点沿虚线往下看，每遇到一个空心点，就要点着一个绳头。甲一烧完，除了要点乙的另一头，还得把丙、丁各点一头。这里最容易漏掉的是丁。要是等丙烧完才想起丁，就错过了给丁点第一头的时机。</p>
-<p>丙正是上节第二种烧法，烧到 <span class="math" data-display="1">9/8</span>。丁从 <span class="math" data-display="1">1/2</span> 起烧，本来能烧到 <span class="math" data-display="1">3/2</span>。丙一烧完就点丁的另一头，取 <span class="math" data-display="1">9/8</span> 和 <span class="math" data-display="1">3/2</span> 的中点，得到 <span class="math" data-display="1">21/16</span>。戊又用了一次同样的算法：</p>
-<p><span class="math" data-display="2">\frac12\left(\frac{21}{16}+\frac74\right)=\frac{49}{32}.</span></p>
-<p><img alt="戊的另一头改在 21/16 时点，右端点仍是 7/4，中点便从 3/2 移到 49/32。" src="assets/fusible/midpoint.svg" /></p>
-<p>戊的另一头从 <span class="math" data-display="1">5/4</span> 推迟到 <span class="math" data-display="1">21/16</span>，晚点了 <span class="math" data-display="1">1/16</span> 小时。烧完的时刻却只比 <span class="math" data-display="1">3/2</span> 晚了 <span class="math" data-display="1">1/32</span> 小时。再看表里最后一列，最初用 <span class="math" data-display="1">3/4</span> 代替 <span class="math" data-display="1">1/2</span>，多出的 <span class="math" data-display="1">1/4</span> 小时经过丙、丁、戊，刚好折半了三次：</p>
-<p><span class="math" data-display="2">\frac14\ \longrightarrow\ \frac18\ \longrightarrow\ \frac1{16}\ \longrightarrow\ \frac1{32}.</span></p>
-<h2>伪燃烧数函数</h2>
-<p><span class="math" data-display="1">49/32</span> 是不是最好的答案？刚才第一步选了 <span class="math" data-display="1">3/4</span>，算出另一头要晚于 <span class="math" data-display="1">5/4</span>。假如第一步改选 <span class="math" data-display="1">1</span>，另一头就只需晚于 <span class="math" data-display="1">1</span>。手头的 <span class="math" data-display="1">9/8</span> 就能用，算出来是</p>
+<p><img alt="五根绳子的点火次序。蓝段为单头烧，金段为两头烧。" src="assets/fusible/five-ropes.svg" /></p>
+<p>真拿绳子来烧，有个地方很容易弄错：等丙烧完才去拿丁，就已经晚了。沿着图中 <span class="math" data-display="1">1/2</span> 处的虚线往下看，甲一烧完，得同时点三个绳头：乙的另一头、丙的一头、丁的一头。等乙烧完，再同时点丙的另一头和戊的一头。</p>
+<p>单看戊这一行。原先算的是在 <span class="math" data-display="1">5/4</span> 点另一头，实际等到丁烧完才点，晚了多少？</p>
+<p><span class="math" data-display="2">\frac{21}{16}-\frac54=\frac1{16}.</span></p>
+<p><img alt="右端点固定在 7/4，左端点向右移动 1/16，中点就向右移动 1/32。" src="assets/fusible/midpoint.svg" /></p>
+<p>右端点 <span class="math" data-display="1">7/4</span> 没动，左端点往右挪了 <span class="math" data-display="1">1/16</span>，中点就往右挪了 <span class="math" data-display="1">1/32</span>。所以不用再算两个分数的平均值，也知道戊会在 <span class="math" data-display="1">3/2+1/32=49/32</span> 烧完。</p>
+<h2>三、伪燃烧数函数</h2>
+<p>刚才证明 <span class="math" data-display="1">9/8</span> 是 <span class="math" data-display="1">1</span> 后面的第一个燃烧数，靠的是两头都没法再早点了。给戊点火时，情况却有点不同。</p>
+<p>假如把戊的第一头从 <span class="math" data-display="1">3/4</span> 推迟到 <span class="math" data-display="1">1</span>，它单头就能烧到 <span class="math" data-display="1">2</span>。这时要让中点超过 <span class="math" data-display="1">3/2</span>，另一头只须晚于 <span class="math" data-display="1">1</span>，不用再等到 <span class="math" data-display="1">5/4</span> 以后了。干脆等丙烧完就点：</p>
 <p><span class="math" data-display="2">1\mathbin{\sim}\frac98=\frac{25}{16}=\frac{50}{32}.</span></p>
-<p>这个选法比先前的晚了 <span class="math" data-display="1">1/32</span> 小时，不过我们也只比较了两种选法。</p>
-<p>先把求最小值的事放一放，单独研究刚才那种选法。给定 <span class="math" data-display="1">x</span>，我们想找一个严格大于 <span class="math" data-display="1">x</span> 的燃烧数。记按这套办法找到的数为 <span class="math" data-display="1">x+f(x)</span>，也就是说，<span class="math" data-display="1">f(x)</span> 只记多出来的那一截时间。</p>
-<p>若 <span class="math" data-display="1">x&lt;0</span>，直接取 <span class="math" data-display="1">0</span>，于是 <span class="math" data-display="1">f(x)=-x</span>。这里必须是严格小于：若 <span class="math" data-display="1">x=0</span>，报出 <span class="math" data-display="1">0</span> 就不合要求了。</p>
-<p>若 <span class="math" data-display="1">x\ge 0</span>，先给一头选定点火时刻 <span class="math" data-display="1">a</span>。和刚才一样，要求 <span class="math" data-display="1">a&gt;x-1</span>。用同一套办法去找，得到</p>
-<p><span class="math" data-display="2">a=x-1+f(x-1).</span></p>
-<p>把 <span class="math" data-display="1">f(x-1)</span> 暂记为 <span class="math" data-display="1">d</span>。如果只点这一头，绳子就在 <span class="math" data-display="1">a+1=x+d</span> 时烧完。对照上图，右端点是 <span class="math" data-display="1">x+d</span>，中点想放在 <span class="math" data-display="1">x</span>，左端点就得放在 <span class="math" data-display="1">x-d</span>。要让中点再往右挪一点，另一头的点火时刻 <span class="math" data-display="1">b</span> 就必须晚于 <span class="math" data-display="1">x-d</span>。用式子写就是</p>
-<p><span class="math" data-display="2">\frac{a+b+1}{2}&gt;x\quad\Longleftrightarrow\quad b&gt;x-d.</span></p>
-<p>比如刚才给戊选了 <span class="math" data-display="1">3/4</span>，比 <span class="math" data-display="1">1/2</span> 晚了 <span class="math" data-display="1">1/4</span> 小时，所以另一头得晚于 <span class="math" data-display="1">3/2-1/4=5/4</span>。这里的 <span class="math" data-display="1">1/4</span> 就是 <span class="math" data-display="1">d</span>，它既是第一次选时刻时多出来的时间，也是第二次要从目标时刻里减掉的时间。</p>
-<p>有时算出来的 <span class="math" data-display="1">x-d</span> 甚至是负的。比如取 <span class="math" data-display="1">x=1/3</span>，第一头只须晚于 <span class="math" data-display="1">-2/3</span> 点，直接从 <span class="math" data-display="1">0</span> 开始就行。单头烧能烧到 <span class="math" data-display="1">1</span>。以 <span class="math" data-display="1">1/3</span> 为中点，<span class="math" data-display="1">1</span> 的对称点是 <span class="math" data-display="1">-1/3</span>。当然不必回到过去点火，另一头也在 <span class="math" data-display="1">0</span> 点着就已经比 <span class="math" data-display="1">-1/3</span> 晚了。结果是 <span class="math" data-display="1">1/2</span>，正好比目标多了 <span class="math" data-display="1">1/6</span> 小时。</p>
-<p>再用同一套办法找一个比 <span class="math" data-display="1">x-d</span> 晚的时刻，得到</p>
-<p><span class="math" data-display="2">b=x-d+f(x-d).</span></p>
-<p>只要这两个时刻能配对，即 <span class="math" data-display="1">|a-b|\le 1</span>，代回去就有</p>
-<p><span class="math" data-display="2">\begin{aligned}a\mathbin{\sim}b&amp;=\frac{(x+d)+(x-d+f(x-d))}{2}\\[4pt]&amp;=x+\frac{f(x-d)}2.\end{aligned}</span></p>
-<p>这次要记下的是超过 <span class="math" data-display="1">x</span> 的那一截，所以只取最后一项。两次递归各有各的用处：第一次算出的 <span class="math" data-display="1">d</span> 决定第二次去哪里找，第二次算出的 <span class="math" data-display="1">f(x-d)</span> 再除以 2，才是我们要的 <span class="math" data-display="1">f(x)</span>。</p>
-<p>这里还没证明每次选出的 <span class="math" data-display="1">a,b</span> 都能配对，也没证明递归一定会停。即便这两件事都成立，选定 <span class="math" data-display="1">a</span> 以后再去选 <span class="math" data-display="1">b</span>，和在所有可能的 <span class="math" data-display="1">(a,b)</span> 里找最优解，仍是两个问题。</p>
-<p>把这套选法写成递归式，就得到了<strong>伪燃烧数函数</strong>：</p>
-<p><span class="math" data-display="2">f(x)=\begin{cases}-x,&amp;x&lt;0,\\[4pt]\dfrac{f\bigl(x-f(x-1)\bigr)}{2},&amp;x\ge 0.\end{cases}</span></p><a class="back" href="index.html#main"><!-- @license lucide-static v0.468.0 - ISC -->
+<p>这回还是原来的 <span class="math" data-display="1">49/32</span> 更小。不过，第一头点得晚，第二头就有机会点得早。要证明第一种烧法最好，光说第一头已经点得尽可能早了，理由还不够。</p>
+<p>我们先把刚才那套选法单独写下来。给定一个时刻 <span class="math" data-display="1">x</span>，想找一个比 <span class="math" data-display="1">x</span> 稍晚的时刻。先选定一头，选好就不再换了，再据此去选另一头。两次要找的都是「比某个时刻稍晚的时刻」，所以都交给同一套办法去做。</p>
+<p>把找到的时刻记成 <span class="math" data-display="1">x+f(x)</span>。比如给戊选两头的点火时刻，先后要做两次选择：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">要比谁晚</th>
+<th style="text-align: center;">选了哪个时刻</th>
+<th style="text-align: center;">晚了多久</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math" data-display="1">1/2</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">3/4</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">1/4</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math" data-display="1">5/4</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">21/16</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">1/16</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong><span class="math" data-display="1">f</span> 记的是最后一列。</strong> 第二行的 <span class="math" data-display="1">1/16</span> 最后要除以二，这从图上看得很清楚。那第一行的 <span class="math" data-display="1">1/4</span> 用在哪儿了？</p>
+<p>用在了第二行的第一格。戊本来能烧到 <span class="math" data-display="1">7/4</span>，比目标 <span class="math" data-display="1">3/2</span> 晚了 <span class="math" data-display="1">1/4</span>。要让中点落在 <span class="math" data-display="1">3/2</span>，另一头就得比目标早同样的 <span class="math" data-display="1">1/4</span>。第二行的 <span class="math" data-display="1">5/4</span> 正是这么来的：</p>
+<p><span class="math" data-display="2">\frac32-\underbrace{\left(\frac34-\frac12\right)}_{f(1/2)}=\frac54.</span></p>
+<p>第二行告诉我们 <span class="math" data-display="1">f(5/4)=1/16</span>。所以这根绳子的计算可以从头到尾写在一行里：</p>
+<p><span class="math" data-display="2">f\left(\frac32\right)=\frac12 f\left(\frac32-\frac14\right)=\frac12\cdot\frac1{16}=\frac1{32}.</span></p>
+<h3>把表里的数换成字母</h3>
+<p>把目标 <span class="math" data-display="1">3/2</span> 换成任意的 <span class="math" data-display="1">x\ge 0</span>。最后一根绳子无论哪头在 <span class="math" data-display="1">x-1</span> 或更早的时候点着，都不可能烧过 <span class="math" data-display="1">x</span>。所以第一行要找的是比 <span class="math" data-display="1">x-1</span> 晚的时刻。设多出来的时间为 <span class="math" data-display="1">d</span>，也就是</p>
+<p><span class="math" data-display="2">d=f(x-1),\qquad a=x-1+d.</span></p>
+<p>单头烧能烧到 <span class="math" data-display="1">a+1=x+d</span>。第二行要填的数因此是 <span class="math" data-display="1">x-d</span>。如果拿不准这里该加还是该减，代回中点公式就知道了：</p>
+<p><span class="math" data-display="2">\frac{(x+d)+b}{2}&gt;x\quad\Longleftrightarrow\quad b&gt;x-d.</span></p>
+<p>于是再算一次 <span class="math" data-display="1">f</span>，这次算的是 <span class="math" data-display="1">e=f(x-d)</span>。两行填完，刚才那张表就变成了这样：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">要比谁晚</th>
+<th style="text-align: center;">选了哪个时刻</th>
+<th style="text-align: center;">晚了多久</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math" data-display="1">x-1</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">a=x-1+d</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">d</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math" data-display="1">x-d</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">b=x-d+e</span></td>
+<td style="text-align: center;"><span class="math" data-display="1">e</span></td>
+</tr>
+</tbody>
+</table>
+<p>只要 <span class="math" data-display="1">|a-b|\le 1</span>，这根绳子烧完的时刻就是</p>
+<p><span class="math" data-display="2">a\mathbin{\sim}b=\frac{(x+d)+(x-d+e)}2=x+\frac e2.</span></p>
+<p>和开头约定的 <span class="math" data-display="1">x+f(x)</span> 比较，超出的时间就是 <span class="math" data-display="1">e/2</span>。把 <span class="math" data-display="1">e</span> 和 <span class="math" data-display="1">d</span> 依次代回去，得到</p>
+<p><span class="math" data-display="2">f(x)=\frac e2=\frac{f(x-d)}2=\frac{f\bigl(x-f(x-1)\bigr)}2.</span></p>
+<p>还得约定一下，表里第一列要是填出了负数，该怎么办？譬如想超过 <span class="math" data-display="1">1/3</span>，第一行就要找一个比 <span class="math" data-display="1">-2/3</span> 晚的时刻。直接选 <span class="math" data-display="1">0</span> 就行，晚了 <span class="math" data-display="1">2/3</span>。第二行要超过的是 <span class="math" data-display="1">1/3-2/3=-1/3</span>，还是选 <span class="math" data-display="1">0</span>，晚了 <span class="math" data-display="1">1/3</span>。结果两头一起点，烧到 <span class="math" data-display="1">1/2</span>，确实比目标多了 <span class="math" data-display="1">1/6</span> 小时。</p>
+<p>一般地，目标 <span class="math" data-display="1">x</span> 是负数时，选 <span class="math" data-display="1">0</span> 就给出 <span class="math" data-display="1">f(x)=-x</span>。注意不能把 <span class="math" data-display="1">x=0</span> 也算进去，因为这时要找的是严格大于 <span class="math" data-display="1">0</span> 的时刻。</p>
+<p>把两种情形合起来，便得到本文所说的<strong>伪燃烧数函数</strong>，在文献里常记作 <span class="math" data-display="1">M</span>：</p>
+<p><span class="math" data-display="2">f(x)=\begin{cases}-x,&amp;x&lt;0,\\[5pt]\dfrac{f\bigl(x-f(x-1)\bigr)}{2},&amp;x\ge 0.\end{cases}</span></p>
+<p>最后说说这个“伪”字。给戊选定 <span class="math" data-display="1">3/4</span> 以后，我们就只顾着找比 <span class="math" data-display="1">5/4</span> 稍大的数了，再也没回头换过 <span class="math" data-display="1">3/4</span>。这一次，<span class="math" data-display="1">49/32</span> 确实是 <span class="math" data-display="1">3/2</span> 后面的第一个燃烧数，但这样的选法并非每次都能找到最近的那个。</p>
+<p><a href="https://arxiv.org/html/2003.14342v9#S4.SS1">Erickson、Nivasch 和 Xu</a> 证明了这个递归对每个实数 <span class="math" data-display="1">x</span> 都会终止，算出的 <span class="math" data-display="1">x+f(x)</span> 也确实是比 <span class="math" data-display="1">x</span> 大的燃烧数。可有时，在 <span class="math" data-display="1">x</span> 和 <span class="math" data-display="1">x+f(x)</span> 之间，另有一个燃烧数被跳过去了。<a href="https://arxiv.org/html/1202.5614v1#S1">Xu 给出的反例</a>里，那个被跳过的数到 <span class="math" data-display="1">x</span> 的距离，恰好只有 <span class="math" data-display="1">f(x)</span> 的一半。</p><a class="back" href="index.html#main"><!-- @license lucide-static v0.468.0 - ISC -->
 <svg aria-hidden="true"
   class="lucide lucide-arrow-left"
   xmlns="http://www.w3.org/2000/svg"
