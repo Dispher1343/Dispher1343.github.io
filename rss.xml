@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Dispher</title>
+    <link>https://dispher1343.github.io/</link>
+    <description>在这里，写下一些有趣的事。</description>
+    <language>zh-CN</language>
+    <item>
+      <title>燃烧数（一）：从烧绳子到伪燃烧数函数</title>
+      <link>https://dispher1343.github.io/post-fusible-numbers-1.html</link>
+      <guid>https://dispher1343.github.io/post-fusible-numbers-1.html</guid>
+      <description>用 22 根绳子，就能量出比一小时少不到 1 毫秒的时间。要是想比一小时多不到 1 毫秒呢？</description>
+      <category>数学</category>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>燃烧数相关结论汇总</title>
+      <link>https://dispher1343.github.io/post-fusible-results.html</link>
+      <guid>https://dispher1343.github.io/post-fusible-results.html</guid>
+      <description>伪燃烧数函数表（3 至 6）和真燃烧数右间隙表（2.5 至 4），步长均为 1/32。</description>
+      <category>数学</category>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
+  </channel>
+</rss>

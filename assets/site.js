@@ -20,7 +20,7 @@ function search() {
   const terms = input.value.trim().toLowerCase().split(/\s+/);
   results.replaceChildren();
   for (const article of articles) {
-    const haystack = [article.title, article.text, article.tags, article.category, article.summary, article.date].join(' ').toLowerCase();
+    const haystack = [article.title, article.text, article.tags, article.aliases, article.category, article.summary, article.date].join(' ').toLowerCase();
     if (!terms.every(term => haystack.includes(term))) continue;
     const link = document.createElement('a');
     link.href = article.url;
@@ -52,6 +52,7 @@ dialog.onclick = event => {
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
 };
 for (const element of document.querySelectorAll('.math')) {
+  if (element.querySelector('.katex')) continue;
   window.katex?.render(element.textContent, element, {
     displayMode: element.dataset.display === '2', throwOnError: false,
     macros: {'\\frac': '\\cfrac'}
