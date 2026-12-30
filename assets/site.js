@@ -53,6 +53,7 @@ dialog.onclick = event => {
 };
 for (const element of document.querySelectorAll('.math')) {
   window.katex?.render(element.textContent, element, {
-    displayMode: element.dataset.display === '2', throwOnError: false
+    displayMode: element.dataset.display === '2', throwOnError: false,
+    macros: {'\\frac': '\\cfrac'}
   });
 }
